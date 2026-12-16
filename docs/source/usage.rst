@@ -103,6 +103,18 @@ in the server config file::
 Anonymous public access rules are applied when no API key or token is passed with API requests.
 API calls with invalid token or API key are rejected even if public access is enabled.
 
+Monitoring HTTP Server Liveness
+===============================
+
+The ``GET /healthz`` endpoint returns HTTP 200 and ``{"status": "ok"}`` when the HTTP server
+can handle a request. It does not require authentication, even when anonymous API access is disabled::
+
+    curl http://localhost:60610/healthz
+
+This is a liveness check only: it does not check whether Queue Server, the authentication database,
+or other dependencies are available. For Queue Server status, use the authenticated ``GET /api/status``
+endpoint. Restrict network access to the health endpoint where appropriate.
+
 Authentication API for Users
 ============================
 
