@@ -6,10 +6,33 @@ Release History
 Unreleased
 ==========
 
+Fixed
+-----
+
+- The server settings logged at startup no longer contain secrets. The token signing keys
+  (``secret_keys``), the single-user API key and the password in the database URI were logged
+  in plain text at the INFO level; deployments whose logs others can read should replace them.
+
+
+v0.0.15 (2026-11-05)
+====================
+
 Removed
 -------
 
 - Support for Python 3.10. The minimum supported Python version is now 3.11.
+
+Changed
+-------
+
+- Replace the ``httpx`` dependency with ``httpx2``.
+
+
+Fixed
+-----
+
+- Fixed ``AttributeError`` when authenticating a WebSocket connection with an
+  API key passed as a query parameter (e.g. ``/console_output/ws?api_key=...``).
 
 
 v0.0.14 (2026-01-21)
