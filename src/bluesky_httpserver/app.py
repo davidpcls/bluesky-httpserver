@@ -136,6 +136,12 @@ def build_app(authentication=None, api_access=None, resource_access=None, server
 
     app.state.allow_origins = []
 
+    @app.get("/healthz")
+    async def healthz(response: Response):
+        """Report whether the HTTP server can handle requests."""
+        response.headers["Cache-Control"] = "no-store"
+        return {"status": "ok"}
+
     # Include standard routers
     app.include_router(core_api.router)
 
